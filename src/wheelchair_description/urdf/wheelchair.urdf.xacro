@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smart_wheelchair">
+
+    <!--Xacro includes and defines-->
+    <xacro:include filename="include.xacro" />
+    <material name="blue"><color rgba="0 0 0.7 1" /></material>
+    <material name="green"><color rgba="0 0.7 0 1" /></material>
+    <material name="red"><color rgba="0.7 0 0 1" /></material>
+
+    <!--Base link-->
+    <link name="base_link"></link>
+
+    <!--Base and body joint-->
+    <joint name="base_body_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="body_link" />
+        <origin xyz="0 0 0.1" rpy="0 0 0" />
+    </joint>
+
+    <!-- Body link -->
+    <link name="body_link">
+        <visual>
+            <geometry>
+                <box size="1 0.7 0.3" />
+            </geometry>
+            <material name="green" />
+            <origin xyz="0 0 0.15" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="1 0.7 0.3" />
+            </geometry>
+            <origin xyz="0 0 0.15" rpy="0 0 0" />
+        </collision>
+        <xacro:inertial_box m="10.0" x="1" y="0.7" z="0.3">
+            <origin xyz="0 0 0.15" rpy="0 0 0" />
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Body and Left wheel joint -->
+    <joint name="body_left_wheel_joint" type="continuous">
+        <parent link="body_link" />
+        <child link="left_wheel_link" />
+        <origin xyz="-0.25 0.4 0" rpy="${-(pi/2)} 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <!-- Left Wheel -->
+    <link name="left_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.25" length="0.1" />
+            </geometry>
+            <material name="blue" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.25" length="0.1" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:inertial_cylinder m="1.0" r="0.25" l="0.1">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_cylinder>
+    </link>
+    
+ <!-- Body and Right wheel joint -->
+    <joint name="body_right_wheel_joint" type="continuous">
+        <parent link="body_link" />
+        <child link="right_wheel_link" />
+        <origin xyz="-0.25 -0.4 0" rpy="${pi/2} 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <!-- Right Wheel -->
+    <link name="right_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.25" length="0.1" />
+            </geometry>
+            <material name="red" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.25" length="0.1" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:inertial_cylinder m="1.0" r="0.25" l="0.1">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!--Body and Front wheel joint-->
+    <joint name="body_front_wheel_joint" type="fixed">
+        <parent link="body_link" />
+        <child link="front_wheel_link" />
+        <origin xyz="0.25 0 -0.12" rpy="0 0 0" />
+    </joint>
+
+    <!--Front Wheel (Caster)-->
+    <link name="front_wheel_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.13" />
+            </geometry>
+            <material name="red" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="0.13" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:inertial_sphere m="0.1" r="0.13">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_sphere>
+    </link>
+
+    <!--Lidar and Body Joint-->
+    <joint name="body_lidar_joint" type="fixed">
+        <parent link="body_link" />
+        <child link="lidar_link" />
+        <origin xyz="0.25 0 0.8" rpy="0 0 0" />
+    </joint>
+
+    <!--Lidar-->
+    <link name="lidar_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.1" length="0.07" />
+            </geometry>
+            <material name="red" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.1" length="0.07" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:inertial_cylinder m="0.1" r="0.1" l="0.07">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!--Gazebo material tags-->
+    <gazebo reference="body_link">
+        <material>Gazebo/Green</material>
+    </gazebo>
+    <gazebo reference="left_wheel_link">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+    <gazebo reference="right_wheel_link">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+    <gazebo reference="front_wheel_link">
+        <material>Gazebo/Red</material>
+        <mu1 value="0.001" />
+        <mu2 value="0.002" />
+    </gazebo>
+
+    <!--Gazebo Differential Drive Plugin Tag-->
+    <gazebo>
+        <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+            <left_joint>body_left_wheel_joint</left_joint>
+            <right_joint>body_right_wheel_joint</right_joint>
+            <wheel_separation>0.8</wheel_separation>
+            <wheel_diameter>0.5</wheel_diameter>
+
+            <max_wheel_torque>200</max_wheel_torque>
+            <max_wheel_acceleration>10.0</max_wheel_acceleration>
+
+            <odometry_frame>odom</odometry_frame>
+            <robot_base_frame>base_link</robot_base_frame>
+            <publish_odom>true</publish_odom>
+            <publish_odom_tf>true</publish_odom_tf>
+            <publish_wheel_tf>true</publish_wheel_tf>
+        </plugin>
+    </gazebo>
+
+    <!--Gazebo Sensor Tag-->
+    <gazebo reference="lidar_link">
+    <sensor name="lidar" type="ray">
+        <pose>0 0 0 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>10</update_rate>
+        <ray>
+            <scan>
+                <horizontal>
+                    <samples>360</samples>
+                    <min_angle>-3.14159</min_angle>
+                    <max_angle>3.14159</max_angle>
+                </horizontal>
+            </scan>
+            <range>
+                <min>0.3</min> <max>12.0</max>
+            </range>
+        </ray>
+        <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+            <ros>
+                <argument>~/out:=scan</argument>
+            </ros>
+            <output_type>sensor_msgs/LaserScan</output_type>
+            <frame_name>lidar_link</frame_name>
+        </plugin>
+    </sensor>
+</gazebo>
+    <!-- <gazebo reference="lidar_link">
+        <material>Gazebo/Red</material>
+
+        <sensor name="lidar" type="gpu_ray">
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <update_rate>10</update_rate>
+
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1.000000</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.120000</min>
+                    <max>12.0</max>
+                    <resolution>0.015000</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+
+            <plugin name="scan" filename="libgazebo_ros_gpu_ray_sensor.so">
+            <ros>
+                <remapping>~/out:=scan</remapping>
+            </ros>
+            <output_type>sensor_msgs/LaserScan</output_type>
+            <frame_name>lidar_link</frame_name>
+            </plugin>
+        </sensor>
+        
+    </gazebo> -->
+
+</robot>

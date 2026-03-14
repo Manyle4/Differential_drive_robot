@@ -1,0 +1,3 @@
+--2026-02-02 20:48:25--  https://update.code.visualstudio.com/commit:c9d77990917f3102ada88be140d28b038d1dd7c7/server-linux-x64/stable
+Resolving update.code.visualstudio.com (update.code.visualstudio.com)... failed: Temporary failure in name resolution.
+wget: unable to resolve host address ‘update.code.visualstudio.com’
